@@ -1,0 +1,213 @@
+{
+  "case_id": "MAIL-207",
+  "profile": "sentinel",
+  "mailbox": "finance@blue.example",
+  "internal_domains": [
+    "blue.example"
+  ],
+  "start": "2026-12-01T09:00:00Z",
+  "end": "2026-12-01T15:00:00Z",
+  "as_of": "2026-12-01T16:00:00Z",
+  "history_complete": false,
+  "delay_minutes": 30,
+  "trace_coverage": [],
+  "changes": [
+    {
+      "id": "V1",
+      "rule": "R1",
+      "time": "2026-12-01T09:42:00Z",
+      "op": "enable",
+      "action": "forward",
+      "destination": "review@outside.invalid",
+      "subject_terms": [
+        "invoice",
+        "付款"
+      ]
+    },
+    {
+      "id": "V2",
+      "rule": "R2",
+      "op": "enable",
+      "action": "move",
+      "time": "2026-12-01T10:30:00Z",
+      "subject_terms": [
+        "archive"
+      ]
+    },
+    {
+      "id": "V3",
+      "rule": "R1",
+      "time": "2026-12-01T11:20:00Z",
+      "op": "modify",
+      "action": "redirect",
+      "destination": "review@outside.invalid",
+      "subject_terms": [
+        "invoice",
+        "付款"
+      ],
+      "sender_domain": "vendor.example"
+    },
+    {
+      "id": "V4",
+      "rule": "R2",
+      "op": "disable",
+      "time": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "V5",
+      "rule": "R1",
+      "op": "disable",
+      "time": "2026-12-01T14:18:00Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "M01",
+      "time": "2026-12-01T09:41:00Z",
+      "subject": "Invoice 305",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M02",
+      "time": "2026-12-01T09:42:00Z",
+      "subject": "Invoice 305",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M03",
+      "time": "2026-12-01T10:09:00Z",
+      "subject": "付款通知",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M04",
+      "time": "2026-12-01T10:55:00Z",
+      "subject": "Archive",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M05",
+      "time": "2026-12-01T11:10:00Z",
+      "subject": "INVOICE",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M06",
+      "time": "2026-12-01T11:20:00Z",
+      "subject": "Invoice 305",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M07",
+      "time": "2026-12-01T12:15:00Z",
+      "subject": "Invoice 305",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M08",
+      "time": "2026-12-01T12:59:00Z",
+      "subject": "Weekly update",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M09",
+      "time": "2026-12-01T13:15:00Z",
+      "subject": "付款提醒",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M10",
+      "time": "2026-12-01T13:36:00Z",
+      "subject": "Invoice - archive",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M11",
+      "time": "2026-12-01T14:01:00Z",
+      "subject": null,
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    },
+    {
+      "id": "M12",
+      "time": "2026-12-01T14:18:00Z",
+      "subject": "Invoice 305",
+      "sender": "ar@vendor.example",
+      "mailbox": "finance@blue.example",
+      "recipient": "finance@blue.example"
+    }
+  ],
+  "traces": [
+    {
+      "id": "T01",
+      "time": "2026-12-01T09:47:00Z",
+      "message": "M02",
+      "result": "delivered",
+      "rule": "R1",
+      "revision": "V1",
+      "action": "forward",
+      "destination": "review@outside.invalid"
+    },
+    {
+      "id": "T02",
+      "time": "2026-12-01T10:11:00Z",
+      "message": "M03",
+      "result": "blocked",
+      "rule": "R1",
+      "revision": "V1",
+      "action": "forward",
+      "destination": "review@outside.invalid"
+    },
+    {
+      "id": "T03",
+      "time": "2026-12-01T11:22:00Z",
+      "message": "M06",
+      "result": "delivered",
+      "rule": "R1",
+      "revision": "V3",
+      "action": "redirect",
+      "destination": "review@outside.invalid"
+    },
+    {
+      "id": "T04",
+      "time": "2026-12-01T13:20:00Z",
+      "message": "M09",
+      "result": "deferred",
+      "rule": "R1",
+      "revision": "V3",
+      "action": "redirect",
+      "destination": "review@outside.invalid"
+    },
+    {
+      "id": "T05",
+      "time": "2026-12-01T13:39:00Z",
+      "message": "M10",
+      "result": "blocked",
+      "rule": "R1",
+      "revision": "V3",
+      "action": "redirect",
+      "destination": "review@outside.invalid"
+    }
+  ]
+}

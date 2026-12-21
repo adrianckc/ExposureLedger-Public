@@ -1,0 +1,10 @@
+:root{--accent:#f8bd75}.tracks{overflow:auto;max-height:330px}
+.band{display:grid;width:100%;grid-template-columns:148px minmax(0,1fr) 42px;align-items:center;gap:13px;text-align:left;background:none;border:1px solid transparent;padding:7px 8px;overflow-wrap:anywhere}
+.band code{text-align:right}.band>span{font-size:14px}.band[aria-pressed=true]{background:#2b2a28}
+.filters button{font-size:14px;padding:6px 11px}
+.ledger{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+.ledger td{vertical-align:middle;padding:9px 12px}.ledger td button{overflow-wrap:anywhere}
+.message{overflow-wrap:anywhere}.message h2{margin:10px 0 0}
+.route{padding:12px 0;border-top:1px solid var(--edge)}.route code{display:block;margin-top:6px}
+.confirmed{color:var(--bad)}.potential{color:var(--accent)}.blocked{color:var(--good)}.unknown{color:#c3afff}.outside,.local{color:var(--sub)}
+@media(max-width:900px){.ledger{grid-template-columns:minmax(0,1fr)}.band{grid-template-columns:95px minmax(0,1fr) 32px;gap:7px}.band>span{font-size:12px}.ledger>div{min-width:0}}
