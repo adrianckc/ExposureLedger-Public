@@ -1,0 +1,5 @@
+small {'baseline': 0.1509, 'python': 0.1413, 'native': 0.4945}
+sparse {'baseline': 39.9763, 'python': 21.3183, 'native': 24.8356}
+dense-false {'baseline': 240.4554, 'python': 194.9268, 'native': 206.8842}
+near-cap {'baseline': 133.8981, 'python': 133.4715, 'native': 147.2197}
+large-trace-group {'baseline': 56.5039, 'python': 51.0468, 'native': 55.0798}
