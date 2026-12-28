@@ -1,0 +1,43 @@
+test_offline_replay_and_bilingual_reports (test_deployment.DeploymentTest.test_offline_replay_and_bilingual_reports) ... ok
+test_partial_snapshot_never_replaces_table (test_ingest.ImportRoundTrip.test_partial_snapshot_never_replaces_table) ... ok
+test_snapshot_replays_through_every_profile (test_ingest.ImportRoundTrip.test_snapshot_replays_through_every_profile) ... ok
+test_action_recipient_revision_and_time_are_required (test_ledger.Ledger.test_action_recipient_revision_and_time_are_required) ... ok
+test_adjacent_coverage_and_small_hole (test_ledger.Ledger.test_adjacent_coverage_and_small_hole) ... ok
+test_change_and_trace_imports (test_ledger.Ledger.test_change_and_trace_imports) ... ok
+test_conflict_is_not_proof (test_ledger.Ledger.test_conflict_is_not_proof) ... ok
+test_domain_suffix_is_not_internal (test_ledger.Ledger.test_domain_suffix_is_not_internal) ... ok
+test_evidence_reordering (test_ledger.Ledger.test_evidence_reordering) ... ok
+test_explicit_trace_beats_coverage_gap (test_ledger.Ledger.test_explicit_trace_beats_coverage_gap) ... ok
+test_false_condition_dominates_missing (test_ledger.Ledger.test_false_condition_dominates_missing) ... ok
+test_internal_forward_and_delete (test_ledger.Ledger.test_internal_forward_and_delete) ... ok
+test_intervals_include_start_exclude_end (test_ledger.Ledger.test_intervals_include_start_exclude_end) ... ok
+test_invalid_exports_rejected (test_ledger.Ledger.test_invalid_exports_rejected) ... ok
+test_masked_report (test_ledger.Ledger.test_masked_report) ... ok
+test_mixed_routes_count_once (test_ledger.Ledger.test_mixed_routes_count_once) ... ok
+test_rule_does_not_imply_delivery (test_ledger.Ledger.test_rule_does_not_imply_delivery) ... ok
+test_uncertain_move_does_not_override_external_block (test_ledger.Ledger.test_uncertain_move_does_not_override_external_block) ... ok
+test_all_twelve_encodings_converge (test_runtime.ExportAdapters.test_all_twelve_encodings_converge) ... ok
+test_ambiguous_or_invalid_input_rejected (test_runtime.ExportAdapters.test_ambiguous_or_invalid_input_rejected) ... ok
+test_csv_and_jsonl_custom_mapping_offsets (test_runtime.ExportAdapters.test_csv_and_jsonl_custom_mapping_offsets) ... ok
+test_partial_exports_flagged (test_runtime.ExportAdapters.test_partial_exports_flagged) ... ok
+test_audience_and_pdf_fallback (test_runtime.Runtime.test_audience_and_pdf_fallback) ... ok
+test_cli_never_overwrites_output (test_runtime.Runtime.test_cli_never_overwrites_output) ... ok
+test_default_no_model_or_network (test_runtime.Runtime.test_default_no_model_or_network) ... ok
+test_examples_are_repeatable_and_standalone (test_runtime.Runtime.test_examples_are_repeatable_and_standalone) ... ok
+test_health_guard_and_nonreflective_errors (test_runtime.Runtime.test_health_guard_and_nonreflective_errors) ... ok
+test_model_cannot_insert_untrusted_content (test_runtime.Runtime.test_model_cannot_insert_untrusted_content) ... ok
+test_report_masks_and_reproduces_each_sample (test_runtime.Runtime.test_report_masks_and_reproduces_each_sample) ... ok
+test_case_round_trip_and_raw_fallback (test_stage_exchange.Exchange.test_case_round_trip_and_raw_fallback) ... ok
+test_cross_scope_swap_and_edited_packet_rejected (test_stage_exchange.Exchange.test_cross_scope_swap_and_edited_packet_rejected) ... ok
+test_duplicate_and_non_finite_fields_rejected_before_export (test_stage_exchange.Exchange.test_duplicate_and_non_finite_fields_rejected_before_export) ... ok
+test_manual_scope_and_input_required (test_stage_exchange.Exchange.test_manual_scope_and_input_required) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.428s
+
+OK
+ExposureLedger / qradar / 12 rows OK
+ExposureLedger / sentinel / 12 rows OK
+ExposureLedger / splunk / 12 rows OK
+ExposureLedger / elastic / 12 rows OK
+ExposureLedger / local AI off / masked en + zh-HK reports OK (PDF checked = False)
