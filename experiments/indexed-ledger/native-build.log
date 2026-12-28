@@ -1,0 +1,12 @@
+rustc 1.101.0 (4fe83d837 2026-12-22)
+   Compiling exposure_selector v0.1.0 (native/)
+    Finished `release` profile [optimized] target(s) in 0.57s
+     Running unittests src\lib.rs (target\release\build\exposure_selector/d0b7827973ecfa23\out\exposure_selector-d0b7827973ecfa23.exe)
+
+running 1 test
+test tests::edges_and_word_boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling exposure_selector v0.1.0 (native/)
+    Finished `release` profile [optimized] target(s) in 0.20s
