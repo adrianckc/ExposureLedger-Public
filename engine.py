@@ -1,5 +1,6 @@
 """Correlate explicit, scoped message traces against versioned mailbox rules."""
 
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from datetime import timedelta
 from typing import Annotated, Literal
@@ -8,7 +9,7 @@ from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_vali
 from formats import Strict, replace_rows
 from scope import Key, Scope, Time, distinct
 
-NAME, PORT, RELEASE = "ExposureLedger", 8768, "1.0.0"
+NAME, PORT, RELEASE = "ExposureLedger", 8768, "1.0.1"
 IMPORTS = {
     "messages": {
         "fields": {
@@ -213,6 +214,47 @@ def covered(spans, at, end):
     return False
 
 
+def indices(mask):
+    """Yield active version indices in original report order."""
+    while mask:
+        bit = mask & -mask
+        yield bit.bit_length() - 1
+        mask ^= bit
+
+
+def python_masks(msgs, versions):
+    """Sweep sorted messages and clipped version starts/ends; intervals are half-open."""
+    ends = sorted((b, i) for i, (_, b, _, _) in enumerate(versions))
+    start, end, mask = 0, 0, 0
+    for m in msgs:
+        while start < len(versions) and versions[start][0] <= m.time:
+            mask |= 1 << start
+            start += 1
+        while end < len(ends) and ends[end][0] <= m.time:
+            mask &= ~(1 << ends[end][1])
+            end += 1
+        yield mask
+
+
+def merge_coverage(spans):
+    """Coalesce overlaps and adjacent spans without filling gaps."""
+    starts, ends = [], []
+    for span in spans:
+        if ends and span.start <= ends[-1]:
+            ends[-1] = max(ends[-1], span.end)
+        else:
+            starts.append(span.start)
+            ends.append(span.end)
+    return starts, ends
+
+
+def covered_index(coverage, at, end):
+    """A single merged span must contain the whole positive-duration interval."""
+    starts, ends = coverage
+    i = bisect_right(starts, at) - 1
+    return i >= 0 and ends[i] >= end
+
+
 def classify(match, external, records, complete):
     if match is None:
         return "unknown", "condition_missing"
@@ -250,7 +292,7 @@ def analyze(payload):
     c = Case.model_validate(payload)
     msgs, changes, traces = map(dedup, [c.messages, c.changes, c.traces])
     versions = intervals(changes, c)
-    coverage = sorted(c.trace_coverage, key=lambda x: x.start)
+    coverage = merge_coverage(sorted(c.trace_coverage, key=lambda x: x.start))
     mapping = defaultdict(list)
     by_message = defaultdict(set)
     for t in traces:
@@ -261,7 +303,8 @@ def analyze(payload):
     counts = Counter()
     totals = Counter()
     in_window = active = route_count = external_matches = 0
-    for m in msgs:
+    active_indices = {}
+    for m, mask in zip(msgs, python_masks(msgs, versions), strict=True):
         results = []
         inside = c.start <= m.time < c.end
         in_window += int(inside)
@@ -269,10 +312,11 @@ def analyze(payload):
         found = set()
         if inside:
             deadline = m.time + timedelta(minutes=c.delay_minutes)
-            complete = covered(coverage, m.time, deadline)
-            for a, b, x, ext in versions:
-                if not a <= m.time < b:
-                    continue
+            complete = covered_index(coverage, m.time, deadline)
+            if mask not in active_indices:
+                active_indices[mask] = tuple(indices(mask))
+            for i in active_indices[mask]:
+                _, _, x, ext = versions[i]
                 any_active = True
                 match = matches(x, m)
                 if match is False:

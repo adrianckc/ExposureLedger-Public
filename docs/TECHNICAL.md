@@ -48,6 +48,8 @@ The fixture is [examples/01 Finance mailbox.json](../examples/01%20Finance%20mai
 
 ## Verification
 
+The v1.0.1 engine uses a sorted-boundary sweep and merged coverage index without changing classification or evidence caps. `test_indexed_ledger.py` verifies all fields except the `release` field against 266 frozen reference outcomes generated from the v1.0.0 commit `79de9fcef113ed01739f1c53c2a910a9b9a39c5f`; the manifest `test_ledger_v1_reference.json` records SHA-256 digests of canonical JSON (or exact validation errors). Inputs are the four included synthetic examples, 250 deterministic random cases, five bounded loads, five invalid/overflow cases and two hand-checked boundaries. Tests also exercise independent direct interval and coverage oracles, 160 revision bits, and complete API/CLI consistency. No Rust or new dependency is installed for the production engine.
+
 With the default Compose service running and the Python requirements installed, run `python verify_deployment.py --port 8768 --pdf` from the checkout. It checks readiness, synthetic replays, the default AI setting and both HTML and PDF languages. The command targets loopback only.
 
 For a full development check, use Python 3.12 and Node.js 22. On Linux, install Chromium's system dependencies as needed. On Windows the existing browser tests select Microsoft Edge. The following steps run from the checkout.

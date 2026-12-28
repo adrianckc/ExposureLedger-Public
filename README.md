@@ -1,4 +1,4 @@
-# ExposureLedger · v1.0
+# ExposureLedger · v1.0.1
 
 [繁體中文](README.zh-HK.md) · [Technical guide](docs/TECHNICAL.md) · [All eight tools](https://github.com/adrianckc/SOC-Investigation-Portfolio) · [License](LICENSE)
 
@@ -80,6 +80,12 @@ Use a single scoped mailbox and a reviewed list of internal domains. This exerci
 For a route, a positive delivery or explicit block must have corresponding trace evidence. Contradictory outcomes on that route remain unknown. A deferred trace or rule-only match with full coverage remains potential. At message level, one confirmed external route establishes a delivery even when another route is unresolved. Otherwise unlinked traces, incomplete history and uncertain external routes require review, followed by potential, blocked, local and outside. An uncertain internal move cannot erase a verified external block. Identical copies of an ID count once, conflicting copies fail validation.
 
 A delivery record cannot establish readership. Review the [Exchange Online message trace documentation](https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/message-trace-modern-eac) for the vendor data source. The categories and joins here are explicit lab conventions.
+
+## Version 1.0.1: indexed Python ledger
+
+The offline Python engine now sweeps ordered rule boundaries and merges overlapping or adjacent trace-coverage spans. It preserves the original half-open interval, evidence, ordering and safety-cap semantics; only the release string changes in the analysis output. No Rust library, compiler, or new runtime dependency is needed. The [experimental comparison](https://github.com/adrianckc/ExposureLedger-Public/releases/tag/experiment-20261229-indexed-ledger) measured approximately 1.88× speedup in a sparse synthetic workload and 1.23× in a dense nonmatching workload on Windows; the trace-heavy 30,000-route workload was essentially unchanged. These are experiment-specific medians, not a universal performance guarantee.
+
+For rollback, use the previous source commit `79de9fcef113ed01739f1c53c2a910a9b9a39c5f` in a separate checkout and rebuild using its existing instructions. The case and report schemas retain version 1.
 
 ## Reproduce and review
 

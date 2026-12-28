@@ -1,4 +1,4 @@
-# ExposureLedger · 外寄電郵追查
+# ExposureLedger v1.0.1 · 外寄電郵追查
 
 [English overview](README.md) · [English technical guide](docs/TECHNICAL.md) · [八個工具的示範及截圖](https://github.com/adrianckc/SOC-Investigation-Portfolio/blob/main/README.zh-HK.md)
 
@@ -7,6 +7,12 @@
 **四平台離線模擬**　IBM QRadar · Microsoft Sentinel · Splunk · Elastic
 
 這是獨立開發的模擬項目。平台名稱代表匯出檔案的格式。所有示範都使用合成資料，毋須 SIEM 帳戶、真實日誌或本機模型。測試只核實已列出的情境，沒有連接正式環境、執行即時查詢或修改保安設定。
+
+## v1.0.1：Python 索引優化
+
+正式引擎改用按時間掃描規則區間，合併重疊及相鄰的追蹤覆蓋區間；原有證據判斷、排序、半開區間及安全上限不變，輸出僅更新版本字串。毋須 Rust、編譯器或新增執行依賴。[Windows 合成實驗](https://github.com/adrianckc/ExposureLedger-Public/releases/tag/experiment-20261229-indexed-ledger) 中，稀疏情境約快 1.88 倍、密集但不匹配情境約快 1.23 倍；30,000 候選路徑的追蹤密集情境則接近原速。這些是指定實驗中位數，並非所有環境效能保證。
+
+如需回退，請在獨立目錄使用原有 commit `79de9fcef113ed01739f1c53c2a910a9b9a39c5f`，按原本指引重新建立環境。個案及報告 schema 仍維持版本 1。
 
 ## 哪些郵件真的送達外部地址？
 
