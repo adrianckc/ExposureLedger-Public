@@ -29,6 +29,8 @@ Which messages have evidence of an external delivery? Replay mailbox-rule revisi
 
 ## Eight-tool SOC workflow
 
+**Optional event-driven lab:** [SOC Event Gateway v1.0.0](https://github.com/adrianckc/ClosureLens-Public/blob/soc-events-v1.0.0/soc_events/README.md) accepts signed, fixed synthetic events for the pinned standalone ExposureLedger engine via a shared local-only HTTP gateway, with persistent deduplication, bounded queue/retries and human review. It is a separate optional capability, not a live integration or operational approval; existing app/CLI/MCP behavior remains unchanged.
+
 **Optional AI-agent integration:** [SOC MCP Hub v1.0.0 setup](https://github.com/adrianckc/ClosureLens-Public/blob/soc-mcp-v1.0.0/soc_mcp/README.md) provides eight read-only tools for pinned standalone ExposureLedger, BlockImpact, SightImpact and QueueTwin synthetic demonstrations via local stdio. This separate capability does not change the application, connect to live systems or authorize operational actions.
 
 Use the exact review mailbox and a time window that overlaps the investigation. Follow matching trace IDs, times and forwarding actions into independent ClosureLens receipts. Unresolved delivery questions require a ShiftTrace follow-up and proof before approval.
