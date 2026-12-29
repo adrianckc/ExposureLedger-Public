@@ -29,6 +29,8 @@ Which messages have evidence of an external delivery? Replay mailbox-rule revisi
 
 ## Eight-tool SOC workflow
 
+**Optional AI-agent integration:** [SOC MCP Hub v1.0.0 setup](https://github.com/adrianckc/ClosureLens-Public/blob/soc-mcp-v1.0.0/soc_mcp/README.md) provides eight read-only tools for pinned standalone ExposureLedger, BlockImpact, SightImpact and QueueTwin synthetic demonstrations via local stdio. This separate capability does not change the application, connect to live systems or authorize operational actions.
+
 Use the exact review mailbox and a time window that overlaps the investigation. Follow matching trace IDs, times and forwarding actions into independent ClosureLens receipts. Unresolved delivery questions require a ShiftTrace follow-up and proof before approval.
 
 Open **SOC workflow · Export this stage**. Check the parent investigation ID, tenant and subject. Confirm and download the stage. In [ClosureLens](https://github.com/adrianckc/ClosureLens-Public/blob/main/EIGHT_TOOLS.md), open [Analyses → Link files](http://127.0.0.1:8766/workflow), preview and apply. **Reports → Analysis files → Case** returns a native input you can reopen here. English and Hong Kong Traditional Chinese reports work with AI off.
