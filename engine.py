@@ -9,7 +9,7 @@ from pydantic import Field, StrictBool, StrictInt, StringConstraints, model_vali
 from formats import Strict, replace_rows
 from scope import Key, Scope, Time, distinct
 
-NAME, PORT, RELEASE = "ExposureLedger", 8768, "1.0.1"
+NAME, PORT, RELEASE = "ExposureLedger", 8768, "1.0.2"
 IMPORTS = {
     "messages": {
         "fields": {

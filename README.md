@@ -1,4 +1,4 @@
-# ExposureLedger · v1.0.1
+# ExposureLedger · v1.0.2
 
 [繁體中文](README.zh-HK.md) · [Technical guide](docs/TECHNICAL.md) · [All eight tools](https://github.com/adrianckc/SOC-Investigation-Portfolio) · [License](LICENSE)
 

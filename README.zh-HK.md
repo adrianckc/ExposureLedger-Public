@@ -1,4 +1,4 @@
-# ExposureLedger v1.0.1 · 外寄電郵追查
+# ExposureLedger v1.0.2 · 外寄電郵追查
 
 [English overview](README.md) · [English technical guide](docs/TECHNICAL.md) · [八個工具的示範及截圖](https://github.com/adrianckc/SOC-Investigation-Portfolio/blob/main/README.zh-HK.md)
 
